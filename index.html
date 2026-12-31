@@ -620,6 +620,57 @@ body.wide .dash{padding-right:20px}
 .pd-note{font-size:12px;color:#6b6f78;padding:2px 6px 8px}
 
 .pd-r.sub>div:first-child{grid-column:span 2}
+
+/* ===== 其他 DASHBOARD／表單 ===== */
+.lk-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lk-h{font-size:15px;font-weight:700;margin-right:4px}
+.lk-q{border:1px solid rgba(0,0,0,.12);border-radius:99px;background:#fff;padding:7px 14px;font:inherit;font-size:13px;width:240px;max-width:100%;outline:none;color:#1a1a18}
+.lk-q:focus{border-color:#378ADD}
+.lk-g{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:12px 14px 14px;margin-bottom:14px}
+.lk-g.over{border-color:#378ADD;box-shadow:0 0 0 2px rgba(55,138,221,.25)}
+.lk-gh{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:10px;flex-wrap:wrap}
+.lk-gn{font-size:14px;font-weight:700;border-radius:99px;padding:4px 14px;border:none;font-family:inherit;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+span.lk-gn{cursor:default}
+.lk-ct{font-size:12px;color:#6b6f78}
+.lk-b{border:1px solid #d5d3cc;background:#fff;color:#5f5e5a;border-radius:99px;font:inherit;font-size:11.5px;font-weight:600;line-height:1.4;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.lk-b:hover{border-color:#185FA5;color:#185FA5}
+.lk-b.del:hover{border-color:#A32D2D;color:#A32D2D}
+.lk-b:disabled{opacity:.35;cursor:default;border-color:#d5d3cc;color:#5f5e5a}
+.lk-b.ok{background:#1a1a18;border-color:#1a1a18;color:#fff}
+.lk-ga{display:flex;gap:4px;opacity:0}
+.lk-gh:hover .lk-ga,.lk-ga:focus-within,.lk-c:hover .lk-a,.lk-a:focus-within{opacity:1}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;align-items:start}
+.lk-c{position:relative;background:#fff;border:1px solid rgba(0,0,0,.09);border-radius:14px;transition:border-color .12s,box-shadow .12s}
+.lk-c:hover{border-color:#9fc3e6;box-shadow:0 4px 14px rgba(30,36,56,.08)}
+.lk-c.dragging{opacity:.35}
+.lk-c.before{box-shadow:-3px 0 0 #378ADD}.lk-c.after{box-shadow:3px 0 0 #378ADD}
+.lk-m{display:flex;gap:11px;padding:12px 13px 6px;color:inherit;text-decoration:none;border-radius:14px}
+.lk-m:focus-visible{outline:2px solid #378ADD;outline-offset:-2px}
+.lk-i{width:34px;height:34px;border-radius:10px;background:#f1f0eb;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.lk-tx{min-width:0;flex:1}
+.lk-n{font-size:13.5px;font-weight:700;line-height:1.4;color:#1a1a18;overflow-wrap:anywhere}
+.lk-c:hover .lk-n{color:#185FA5}
+.lk-u{font-size:11.5px;color:#6b6f78;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk-nt{font-size:12px;color:#5f5e5a;line-height:1.5;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lk-a{display:flex;justify-content:flex-end;gap:4px;padding:0 10px 9px;opacity:0}
+.lk-new{border:1.5px dashed rgba(0,0,0,.18);background:none;border-radius:14px;min-height:84px;font:inherit;font-size:13px;font-weight:600;color:#6b6f78;cursor:pointer}
+.lk-new:hover{border-color:#378ADD;color:#185FA5;background:#fff}
+.lk-f{background:#fff;border:1.5px solid #378ADD;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.lk-f label{font-size:11px;font-weight:600;color:#6b6f78;display:flex;flex-direction:column;gap:3px}
+.lk-f input,.lk-f textarea,.lk-f select,.lk-ge input{width:100%;font:inherit;font-size:13px;font-weight:400;color:#1a1a18;border:1px solid #c9c8c2;border-radius:8px;padding:6px 9px;background:#fff;outline:none}
+.lk-f textarea{resize:vertical;min-height:50px}
+.lk-f input:focus,.lk-f textarea:focus,.lk-f select:focus,.lk-ge input:focus{border-color:#378ADD}
+.lk-er{font-size:12px;color:#A32D2D}
+.lk-er:empty{display:none}
+.lk-fb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lk-tip{font-size:11px;color:#6b6f78}
+.lk-ge{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lk-ge input{width:220px}
+.lk-ge .color-swatch{width:21px;height:21px;padding:0}
+.lk-emp{text-align:center;padding:46px 20px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:18px;color:#5f5e5a;font-size:13px;line-height:1.7}
+.lk-emp b{display:block;font-size:15px;color:#1a1a18;margin-bottom:4px}
+.lk-emp div{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+@media(hover:none){.lk-a,.lk-ga{opacity:1}}
+@media(max-width:600px){.lk-q{width:100%}.lk-grid{grid-template-columns:1fr}.lk-f input,.lk-f textarea,.lk-f select,.lk-ge input,.lk-q{font-size:16px}}
 </style>
 </head>
 <body>
@@ -631,6 +682,7 @@ body.wide .dash{padding-right:20px}
       <button class="tab-btn active" id="tabCalBtn" onclick="switchTab('calendar')">📅 CALENDAR</button>
       <button class="tab-btn" id="tabSchedBtn" onclick="switchTab('sched')">🗓 工作排程</button>
       <button class="tab-btn" id="tabPdBtn" onclick="switchTab('pd')">📊 專案進度表</button>
+      <button class="tab-btn" id="tabLinkBtn" onclick="switchTab('links')">🔗 其他連結</button>
       <button class="tab-btn" id="tabMeetingBtn" onclick="switchTab('meeting')">📝 MEETINGS</button>
     </div>
   </div>
@@ -711,6 +763,17 @@ body.wide .dash{padding-right:20px}
       <div class="pd-lg"><span><s style="background:#185FA5"></s>已完成比例</span><span><s style="background:#bcd4ec"></s>剩餘</span><span><s style="background:#A32D2D"></s>逾期</span><span><s style="background:#4b8a3a"></s>完成</span><span><s style="background:#A32D2D;opacity:.55;width:2px;height:12px;vertical-align:-2px"></s>今天</span><span><s style="background:#1a1a18;width:2px;height:12px;vertical-align:-2px"></s>進度條黑線＝依時程今天應達的進度</span></div>
     </div>
     <div class="pd-2"><div class="pd-c" id="pdLoad"></div><div class="pd-c" id="pdDue"></div></div>
+  </div>
+
+  <div id="linkPage" style="display:none;">
+    <div class="lk-bar">
+      <span class="lk-h">其他連結</span>
+      <input class="lk-q" id="lkQ" type="search" placeholder="搜尋名稱、備註或網址" aria-label="搜尋連結">
+      <div style="flex:1"></div>
+      <button class="add-cat-btn" id="lkAddG">＋ 新增分類</button>
+      <button class="modal-btn-save" id="lkAdd" style="border-radius:99px">＋ 新增連結</button>
+    </div>
+    <div id="lkWrap"></div>
   </div>
 
   <div id="meetingPage" style="display:none;">
@@ -1797,6 +1860,7 @@ function importData(file){
       const data = JSON.parse(reader.result);
       if(data && Array.isArray(data.categories) && Array.isArray(data.projects)){
         const schedBackup = data.schedule; delete data.schedule;
+        ['links', 'linkGroups'].forEach(k => { if(!Array.isArray(data[k])) data[k] = STATE[k] || []; }); // 舊備份沒有連結資料時，保留目前的
         STATE = data;
         if(typeof STATE.currentYear !== 'number') STATE.currentYear = defaultState().currentYear;
         if(typeof STATE.currentMonth !== 'number') STATE.currentMonth = defaultState().currentMonth;
@@ -1978,6 +2042,7 @@ function renderAll(){
   renderMeetingFilters();
   renderMeetingList();
   if(tabVisible('pdPage')) renderPD();
+  if(tabVisible('linkPage') && !LK.edit) renderLinks();
 }
 
 // ── 分頁切換 ─────────────────────────────
@@ -1988,15 +2053,17 @@ function switchTab(tab){
   document.getElementById('meetingPage').style.display = tab === 'meeting' ? 'block' : 'none';
   document.getElementById('schedPage').style.display = tab === 'sched' ? 'block' : 'none';
   document.getElementById('pdPage').style.display = tab === 'pd' ? 'block' : 'none';
+  document.getElementById('linkPage').style.display = tab === 'links' ? 'block' : 'none';
   document.getElementById('calNavControls').style.display = isCal ? 'flex' : 'none';
   document.getElementById('overview').style.display = isCal ? 'grid' : 'none';
   document.getElementById('projBoard').style.display = isCal ? 'block' : 'none';
   document.body.classList.toggle('wide', tab === 'sched');
-  [['tabCalBtn','calendar'],['tabSchedBtn','sched'],['tabPdBtn','pd'],['tabMeetingBtn','meeting']].forEach(([id, t]) => document.getElementById(id).classList.toggle('active', t === tab));
+  [['tabCalBtn','calendar'],['tabSchedBtn','sched'],['tabPdBtn','pd'],['tabLinkBtn','links'],['tabMeetingBtn','meeting']].forEach(([id, t]) => document.getElementById(id).classList.toggle('active', t === tab));
   updateHeaderHeightVar();
   if(isCal){ renderCalendar(); renderWeek(); }
   if(tab === 'sched') renderSched();
   if(tab === 'pd') renderPD();
+  if(tab === 'links' && !LK.edit) renderLinks();
   window.scrollTo(0, 0);
 }
 
@@ -2766,7 +2833,7 @@ let toastTimer = null;
 function showToast(msg, undo){
   const el = document.getElementById('toast'); el.textContent = '';
   const s = document.createElement('span'); s.textContent = msg; el.appendChild(s);
-  if(undo){ const b = document.createElement('button'); b.textContent = '復原'; b.onclick = () => { putCells(undo); el.style.display = 'none'; }; el.appendChild(b); }
+  if(undo){ const b = document.createElement('button'); b.textContent = '復原'; b.onclick = () => { if(typeof undo === 'function') undo(); else putCells(undo); el.style.display = 'none'; }; el.appendChild(b); }
   el.style.display = 'flex'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, undo ? 7000 : 4000);
 }
 
@@ -3163,6 +3230,161 @@ function initPD(){
     openProjectModal('add', {id:''}, null);
   };
 }
+
+// ── 其他 DASHBOARD／表單：分類＋連結卡片（和其他共用資料一起同步）─────────────────────────────
+// edit：null｜{kind:'link', id, gid}｜{kind:'group', id}；正在輸入時不重畫，避免打到一半被同事的更新洗掉
+const LK = {q:'', edit:null, drag:null};
+const LK_KIND = [[/docs\.google\.com\/forms|forms\.gle|forms\.office\.com|surveycake|typeform|tally\.so/i, '📋'], [/docs\.google\.com\/spreadsheets|airtable|\.xlsx?(\?|$)/i, '📗'], [/docs\.google\.com\/document|notion\.(so|site)/i, '📄'], [/docs\.google\.com\/presentation|canva\.com/i, '🖼'], [/drive\.google\.com|dropbox/i, '📁'], [/lookerstudio|datastudio|powerbi|tableau|dashboard|analytics|github\.io/i, '📊']];
+function lkIcon(u){ const m = LK_KIND.find(k => k[0].test(u)); return m ? m[1] : '🔗'; }
+function lkHost(u){ try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(e){ return u; } }
+function lkFix(){ if(!Array.isArray(STATE.links)) STATE.links = []; if(!Array.isArray(STATE.linkGroups)) STATE.linkGroups = []; }
+function lkGroupOf(l){ return STATE.linkGroups.some(g => g.id === l.groupId) ? l.groupId : ''; } // 分類被刪掉的連結歸到「未分類」
+function lkSave(){ saveState(); renderLinks(); }
+function lkEl(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; if(tag === 'button') e.type = 'button'; return e; }
+function lkBtn(txt, title, fn, cls){ const b = lkEl('button', 'lk-b' + (cls ? ' ' + cls : ''), txt); b.title = title; b.setAttribute('aria-label', title); b.onclick = fn; return b; }
+
+function renderLinks(){
+  lkFix();
+  const wrap = document.getElementById('lkWrap'), q = LK.q.trim().toLowerCase(), ed = LK.edit; wrap.textContent = '';
+  const isNew = ed && ed.kind === 'link' && !ed.id;
+  if(!STATE.links.length && !STATE.linkGroups.length && !ed){
+    const e = lkEl('div', 'lk-emp'); e.innerHTML = '<b>把常用的 DASHBOARD 和表單連結放在這裡</b>先建立分類，再貼上連結。'; const r = lkEl('div');
+    r.append(lkBtn('建立「DASHBOARD」和「表單」分類', '建立兩個分類', () => { STATE.linkGroups.push({id:uid(), name:'DASHBOARD', color:0}, {id:uid(), name:'表單', color:1}); lkSave(); }, 'ok'), lkBtn('自己命名分類', '新增分類', () => lkOpen({kind:'group'})));
+    e.appendChild(r); wrap.appendChild(e); return;
+  }
+  const hit = l => !q || [l.name, l.note, l.url].join('\n').toLowerCase().includes(q);
+  const groups = STATE.linkGroups.slice();
+  if(STATE.links.some(l => !lkGroupOf(l)) || (isNew && !ed.gid)) groups.push({id:'', name:'未分類', color:5});
+  let shown = 0;
+  groups.forEach((g, gi) => {
+    const all = STATE.links.filter(l => lkGroupOf(l) === g.id), list = all.filter(l => hit(l) || (ed && ed.id === l.id));
+    const editingHere = ed && ((ed.kind === 'group' && ed.id === g.id) || (isNew && ed.gid === g.id));
+    if(q && !list.length && !editingHere) return;
+    shown++; wrap.appendChild(lkGroupEl(g, gi, all, list, q));
+  });
+  if(ed && ed.kind === 'group' && !ed.id){ const s = lkEl('section', 'lk-g'); s.appendChild(lkGroupForm(null)); wrap.prepend(s); shown++; }
+  if(!shown) wrap.appendChild(lkEl('div', 'lk-emp', '找不到符合「' + LK.q.trim() + '」的連結'));
+}
+
+function lkGroupEl(g, gi, all, list, q){
+  const s = lkEl('section', 'lk-g'), col = COLORS[g.color] || COLORS[5], ed = LK.edit; s.dataset.gid = g.id;
+  if(g.id && ed && ed.kind === 'group' && ed.id === g.id) s.appendChild(lkGroupForm(g));
+  else{
+    const h = lkEl('div', 'lk-gh'), n = lkEl(g.id ? 'button' : 'span', 'lk-gn', g.name); n.style.background = col.bg; n.style.color = col.text;
+    if(g.id){ n.title = '點一下修改名稱與顏色'; n.onclick = () => lkOpen({kind:'group', id:g.id}); }
+    h.append(n, lkEl('span', 'lk-ct', all.length + ' 個連結'));
+    if(g.id){
+      const a = lkEl('span', 'lk-ga'), up = lkBtn('↑', '分類往上移', () => lkMoveGroup(g.id, -1)), dn = lkBtn('↓', '分類往下移', () => lkMoveGroup(g.id, 1));
+      up.disabled = gi === 0; dn.disabled = gi === STATE.linkGroups.length - 1;
+      a.append(up, dn, lkBtn('刪除分類', '刪除分類（裡面的連結會移到未分類）', () => lkDelGroup(g), 'del')); h.appendChild(a);
+    }
+    s.appendChild(h);
+  }
+  const grid = lkEl('div', 'lk-grid');
+  list.forEach(l => grid.appendChild(ed && ed.kind === 'link' && ed.id === l.id ? lkForm(l, g.id) : lkCard(l)));
+  if(ed && ed.kind === 'link' && !ed.id && ed.gid === g.id) grid.appendChild(lkForm(null, g.id));
+  else if(!q){ const b = lkEl('button', 'lk-new', '＋ 新增連結'); b.onclick = () => lkOpen({kind:'link', gid:g.id}); grid.appendChild(b); }
+  s.appendChild(grid);
+  s.ondragover = e => { if(!LK.drag) return; e.preventDefault(); lkClearDrop(); s.classList.add('over'); const c = e.target.closest('.lk-c'); if(c && c.dataset.id !== LK.drag){ const r = c.getBoundingClientRect(); c.classList.add(e.clientX < r.left + r.width / 2 ? 'before' : 'after'); } };
+  s.ondragleave = e => { if(!s.contains(e.relatedTarget)) lkClearDrop(); };
+  s.ondrop = e => { if(!LK.drag) return; e.preventDefault(); const c = s.querySelector('.lk-c.before,.lk-c.after'); lkMove(LK.drag, g.id, c && c.dataset.id, c && c.classList.contains('after')); };
+  return s;
+}
+function lkClearDrop(){ document.querySelectorAll('#lkWrap .over,#lkWrap .before,#lkWrap .after').forEach(x => x.classList.remove('over', 'before', 'after')); }
+
+function lkCard(l){
+  const c = lkEl('div', 'lk-c'), u = cleanUrl(l.url), m = lkEl('a', 'lk-m'), t = lkEl('div', 'lk-tx'); c.dataset.id = l.id; c.draggable = true;
+  if(u){ m.href = u; m.target = '_blank'; m.rel = 'noopener noreferrer'; m.title = u; } m.draggable = false;
+  t.append(lkEl('div', 'lk-n', l.name), lkEl('div', 'lk-u', u ? lkHost(u) : '沒有有效的連結'));
+  if(l.note) t.appendChild(lkEl('div', 'lk-nt', l.note));
+  m.append(lkEl('div', 'lk-i', lkIcon(u)), t);
+  const a = lkEl('div', 'lk-a');
+  a.append(lkBtn('複製連結', '複製網址', async () => { try{ await navigator.clipboard.writeText(u); showToast('已複製連結'); }catch(e){ showToast('無法複製，請改用右鍵複製連結網址'); } }), lkBtn('編輯', '編輯「' + l.name + '」', () => lkOpen({kind:'link', id:l.id})), lkBtn('刪除', '刪除「' + l.name + '」', () => lkDel(l), 'del'));
+  c.append(m, a);
+  c.ondragstart = e => { LK.drag = l.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', l.name); c.classList.add('dragging'); };
+  c.ondragend = () => { LK.drag = null; c.classList.remove('dragging'); lkClearDrop(); };
+  return c;
+}
+
+// 開啟另一個編輯前先存好目前的；內容有誤就留在原地，不會丟掉已輸入的字
+function lkOpen(ed){
+  if(LK.edit && LK.commit && !LK.commit()) return;
+  LK.edit = ed; renderLinks();
+  const f = document.querySelector('#lkWrap .lk-f input, #lkWrap .lk-ge input'); if(f){ f.focus({preventScroll:true}); f.closest('.lk-f, .lk-g').scrollIntoView({block:'nearest'}); }
+}
+function lkClose(){ LK.edit = null; LK.commit = null; renderLinks(); }
+
+function lkForm(l, gid){
+  const f = lkEl('div', 'lk-f'), fld = (lab, el) => { const w = lkEl('label', '', lab); w.appendChild(el); f.appendChild(w); return el; };
+  const url = fld('連結網址', lkEl('input')), name = fld('名稱', lkEl('input')), note = fld('備註（選填）', lkEl('textarea')), sel = fld('分類', lkEl('select')), er = lkEl('div', 'lk-er');
+  url.type = 'url'; url.placeholder = '貼上連結'; name.placeholder = '例如：每日業績回報表'; name.maxLength = 80; note.placeholder = '用途、填寫時間、負責人…'; er.setAttribute('role', 'alert');
+  STATE.linkGroups.concat(!gid || !STATE.linkGroups.length ? [{id:'', name:'未分類'}] : []).forEach(g => { const o = lkEl('option', '', g.name); o.value = g.id; sel.appendChild(o); });
+  url.value = l ? l.url : ''; name.value = l ? l.name : ''; note.value = l ? l.note || '' : ''; sel.value = gid;
+  let done = false;
+  const commit = () => { // 回傳是否可以離開
+    if(done) return true;
+    const v = {url:cleanUrl(url.value), name:name.value.trim(), note:note.value.trim(), groupId:sel.value};
+    if(!l && !url.value.trim() && !v.name && !v.note){ done = true; return true; }
+    if(!v.url){ er.textContent = url.value.trim() ? '網址格式不正確，例如 https://…' : '請貼上連結網址'; url.focus(); return false; }
+    if(!v.name) v.name = lkHost(v.url);
+    const cur = l && STATE.links.find(x => x.id === l.id);
+    if(cur) Object.assign(cur, v); else STATE.links.push({id:l ? l.id : uid(), ...v});
+    done = true; saveState(); return true;
+  };
+  LK.commit = commit;
+  const b = lkEl('div', 'lk-fb'), ok = lkBtn('儲存', '儲存', () => { if(commit()) lkClose(); }, 'ok');
+  b.append(ok, lkBtn('取消', '取消', () => { done = true; lkClose(); }));
+  if(!l) b.appendChild(lkEl('span', 'lk-tip', 'Shift＋Enter 儲存並新增下一個'));
+  f.append(er, b);
+  f.onkeydown = e => {
+    if(e.isComposing || e.keyCode === 229) return;
+    if(e.key === 'Enter' && (e.shiftKey || e.altKey || e.metaKey || e.ctrlKey) && e.target.tagName !== 'BUTTON'){
+      e.preventDefault(); if(!url.value.trim() && !name.value.trim()) return; const g = sel.value;
+      if(commit()){ if(l) lkClose(); else{ LK.commit = null; lkOpen({kind:'link', gid:g}); } }
+    }
+    if(e.key === 'Escape'){ e.stopPropagation(); done = true; lkClose(); }
+  };
+  return f;
+}
+
+function lkGroupForm(g){
+  const f = lkEl('div', 'lk-ge lk-gh'), n = lkEl('input'); let color = g ? g.color : [0, 1, 4, 3, 7, 8, 2, 9][STATE.linkGroups.length % 8], done = false;
+  n.placeholder = '分類名稱'; n.maxLength = 30; n.value = g ? g.name : ''; n.setAttribute('aria-label', '分類名稱');
+  const sw = lkEl('div', 'color-swatch-row');
+  COLORS.forEach((c, i) => { const s = lkEl('button', 'color-swatch' + (i === color ? ' selected' : '')); s.style.background = c.bg; s.setAttribute('aria-label', '顏色 ' + (i + 1)); s.onclick = () => { color = i; [...sw.children].forEach((x, j) => x.classList.toggle('selected', j === i)); }; sw.appendChild(s); });
+  const er = lkEl('span', 'lk-er');
+  const commit = () => {
+    if(done) return true; const v = n.value.trim();
+    if(!v){ if(!g){ done = true; return true; } er.textContent = '請輸入分類名稱'; n.focus(); return false; }
+    const cur = g && STATE.linkGroups.find(x => x.id === g.id);
+    if(cur) Object.assign(cur, {name:v, color}); else STATE.linkGroups.push({id:g ? g.id : uid(), name:v, color});
+    done = true; saveState(); return true;
+  };
+  LK.commit = commit;
+  f.append(n, sw, lkBtn('儲存', '儲存分類', () => { if(!g && !n.value.trim()){ er.textContent = '請輸入分類名稱'; n.focus(); return; } if(commit()) lkClose(); }, 'ok'), lkBtn('取消', '取消', () => { done = true; lkClose(); }), er);
+  f.onkeydown = e => { if(e.key === 'Escape' && !e.isComposing){ e.stopPropagation(); done = true; lkClose(); } };
+  return f;
+}
+
+function lkIdle(fn){ if(LK.edit && LK.commit && !LK.commit()) return; LK.edit = null; LK.commit = null; fn(); }
+function lkMove(id, gid, target, after){
+  LK.drag = null; if(target === id) return;
+  lkIdle(() => {
+    const l = STATE.links.find(x => x.id === id); if(!l){ renderLinks(); return; }
+    const rest = STATE.links.filter(x => x.id !== id); l.groupId = gid;
+    const i = target ? rest.findIndex(x => x.id === target) : -1; rest.splice(i < 0 ? rest.length : i + (after ? 1 : 0), 0, l); STATE.links = rest; lkSave();
+  });
+}
+function lkMoveGroup(id, d){ lkIdle(() => { const a = STATE.linkGroups, i = a.findIndex(g => g.id === id), j = i + d; if(i >= 0 && a[j]) [a[i], a[j]] = [a[j], a[i]]; lkSave(); }); }
+function lkDel(l){ lkIdle(() => { const i = STATE.links.findIndex(x => x.id === l.id); if(i < 0){ renderLinks(); return; } const o = STATE.links.splice(i, 1)[0]; lkSave(); showToast('已刪除「' + o.name + '」', () => { if(!STATE.links.some(x => x.id === o.id)) STATE.links.splice(i, 0, o); if(LK.edit) saveState(); else lkSave(); }); }); }
+function lkDelGroup(g){ lkIdle(() => {
+  const i = STATE.linkGroups.findIndex(x => x.id === g.id); if(i < 0){ renderLinks(); return; }
+  const o = STATE.linkGroups.splice(i, 1)[0], n = STATE.links.filter(l => l.groupId === o.id).length; lkSave(); // 連結保留原本的分類代號，復原分類就會回到原位
+  showToast('已刪除分類「' + o.name + '」' + (n ? '，' + n + ' 個連結移到未分類' : ''), () => { if(!STATE.linkGroups.some(x => x.id === o.id)) STATE.linkGroups.splice(i, 0, o); if(LK.edit) saveState(); else lkSave(); });
+}); }
+document.getElementById('lkQ').oninput = e => { LK.q = e.target.value; if(LK.edit){ if(LK.commit && !LK.commit()) return; LK.edit = null; LK.commit = null; } renderLinks(); };
+document.getElementById('lkAddG').onclick = () => lkOpen({kind:'group'});
+document.getElementById('lkAdd').onclick = () => { lkFix(); if(LK.q){ LK.q = ''; document.getElementById('lkQ').value = ''; } lkOpen({kind:'link', gid:STATE.linkGroups.length ? STATE.linkGroups[0].id : ''}); };
 
 initSched();
 initPD();
