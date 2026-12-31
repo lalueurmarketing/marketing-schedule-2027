@@ -368,7 +368,7 @@ body.wide .dash{max-width:none;padding-left:20px;padding-right:44px}
 .st{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12.5px}
 .st col.lab{width:84px}
 .st th,.st td{border-right:1px solid #e6e4de;border-bottom:1px solid #e6e4de;padding:0;vertical-align:top}
-.st tr>*:last-child{border-right:none}
+.st tr>.lc{border-right:none}
 .st tr:last-child>*{border-bottom:none}
 .st .de{border-right:2px solid #c9c8c2}
 .st th.dh{position:sticky;top:calc(var(--hdr-h) + var(--sb-h,50px) + env(safe-area-inset-top,0px));z-index:12;background:#1a1a18;color:#fff;border-color:#3a3a36;height:34px;vertical-align:middle}
@@ -420,6 +420,10 @@ body.wide .dash{max-width:none;padding-left:20px;padding-right:44px}
 @media(hover:none){.si-h{display:inline}.si-x{opacity:.5;position:static}}
 .imp .si-t{font-weight:600;color:#A32D2D}
 .sc textarea{width:100%;font:inherit;border:1.5px solid #378ADD;border-radius:7px;padding:4px 6px;resize:none;outline:none;overflow:hidden;background:#fff;display:block}
+.st td.sc.off,.st td.sc.off:hover{background:#FCEEEE;color:#A32D2D;text-align:center;vertical-align:middle;font-size:16px;font-weight:700;letter-spacing:.1em;cursor:default;border-right:2px solid #c9c8c2}
+.st tr td.sc.off:has(+ .lc){border-right:none}
+.st tr.p td.sc.off{padding:0 !important}
+.off-n{font-size:11px;font-weight:500;letter-spacing:0;color:#b56a6a}
 .st td.hol{background:#FCEEEE;color:#A32D2D;text-align:center;vertical-align:middle;font-size:16px;font-weight:700;letter-spacing:.1em;padding:8px}
 .cal-chip.simp{background:#A32D2D;cursor:grab}.cal-chip.simp .txt{color:#fff;font-weight:600;cursor:pointer}.cal-chip.simp .rm{color:rgba(255,255,255,.7)}
 @keyframes sflash{0%,60%{background:#FFF3D6}100%{background:#fff}}
@@ -2708,6 +2712,7 @@ function gotoSched(ds, key){
 function schedMove(from, id, to, before){
   if(from === to && before === id) return;
   const src = getCell(from), it = src.find(i => i.id === id); if(!it) return;
+  if(isOff(to)){ showToast(personOf(to.split('|')[2]).name + ' ' + mdLabel(to) + ' 休假，不能移到這一天'); return; }
   const ch = {}; ch[from] = src.filter(i => i.id !== id);
   const dst = (from === to ? ch[from] : getCell(to)).slice();
   const at = before == null ? -1 : dst.findIndex(i => i.id === before);
@@ -2741,8 +2746,17 @@ function pastePerson(key){
 // 有內容的格子才有「複製」，滑鼠移上去才顯示；複製範圍是該員當天的原綺＋原渥
 function updateFoot(td){
   const row = td.dataset.key.split('|')[2], old = td.querySelector('.sc-ft'); if(old) old.remove();
-  if(row === 'evt' || row === 'imp' || !getCell(td.dataset.key).length) return;
-  td.insertAdjacentHTML('beforeend', '<div class="sc-ft"><button data-act="copy" title="複製 ' + esc(personOf(row).name) + ' 當天的工作（原綺＋原渥）">複製</button></div>');
+  if(row === 'evt' || row === 'imp') return;
+  const nm = esc(personOf(row).name);
+  td.insertAdjacentHTML('beforeend', '<div class="sc-ft">' + (getCell(td.dataset.key).length ? '<button data-act="copy" title="複製 ' + nm + ' 當天的工作（原綺＋原渥）">複製</button>' : '')
+    + '<button data-act="off" title="把 ' + nm + ' 這一天設為休假">休假</button></div>');
+}
+// ── 休假：以「人＋日期」為單位，獨立存一筆，原本的工作內容不會刪除
+function offKey(key){ const [ds, , row] = key.split('|'); return ds + '|q|off_' + row; }
+function isOff(key){ return !!getCell(offKey(key)).length; }
+function toggleOff(key){
+  const [ds, , row] = key.split('|'), on = isOff(key), prev = putCells({[offKey(key)]: on ? [] : [{id:'off', t:'休', d:false}]});
+  showToast(personOf(row).name + ' ' + mdLabel(ds) + (on ? ' 已取消休假' : ' 已設為休假'), prev);
 }
 function copyText(s){
   const fb = () => { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); };
@@ -2760,6 +2774,7 @@ function showToast(msg, undo){
 function tabVisible(id){ return document.getElementById(id).style.display !== 'none'; }
 function schedChanged(keys){
   if(tabVisible('schedPage')){
+    keys = keys.flatMap(k => { const m = k.match(/^(.+)\|q\|off_(.+)$/); return m ? BRANDS.map(b => cellKey(m[1], b.id, m[2])) : [k]; }); // 休假會影響原綺、原渥兩格
     keys.forEach(k => { const td = document.querySelector('#schedWrap [data-key="' + k + '"]'); if(td && SCHED.editing !== k) fillCell(td); });
   }
   if(tabVisible('calendarPage') && keys.some(k => k.endsWith('|imp'))){ renderCalendar(); renderWeek(); }
@@ -2774,7 +2789,12 @@ function itemHtml(t){
 }
 const FINE = !window.matchMedia || matchMedia('(hover:hover)').matches;
 function fillCell(td){
-  const key = td.dataset.key; td.classList.remove('editing');
+  const key = td.dataset.key, [ds, brand, row] = key.split('|'), off = isOff(key); td.classList.remove('editing');
+  td.classList.toggle('off', off); td.style.display = off && brand !== 'q' ? 'none' : ''; td.colSpan = off && brand === 'q' ? 2 : 1;
+  if(off){
+    const n = BRANDS.reduce((c, b) => c + getCell(cellKey(ds, b.id, row)).length, 0);
+    td.innerHTML = '休' + (n ? '<div class="off-n">原有 ' + n + ' 項工作已保留</div>' : '') + '<div class="sc-ft"><button data-act="off">取消休假</button></div>'; return;
+  }
   td.innerHTML = getCell(key).map(i =>
     '<div class="si" data-id="' + esc(i.id) + '"' + (FINE ? ' draggable="true"' : '') + '>'
     + '<span class="si-h"' + (FINE ? '' : ' draggable="true"') + '>⠿</span>'
@@ -2816,19 +2836,20 @@ function renderSched(){
     const rows = SCHED_FIXED.concat(schedPeople().filter(p => !p.hidden || used(p.id)));
     let h = '<table class="st"><colgroup><col class="lab">' + '<col>'.repeat(10) + '</colgroup><thead><tr><th class="dh corner">' + (SCHED.month + 1) + '月</th>';
     days.forEach((d, i) => {
-      h += '<th colspan="2" class="dh de' + (d.out ? ' out' : '') + (d.ds === today ? ' today' : '') + '" data-ds="' + d.ds + '"><div class="dh-in"><span class="dh-d">' + mdLabel(d.ds) + '</span><span class="dh-w">' + '一二三四五'[i] + '</span>'
+      h += '<th colspan="2" class="dh de' + (i === 4 ? ' lc' : '') + (d.out ? ' out' : '') + (d.ds === today ? ' today' : '') + '" data-ds="' + d.ds + '"><div class="dh-in"><span class="dh-d">' + mdLabel(d.ds) + '</span><span class="dh-w">' + '一二三四五'[i] + '</span>'
         + '</div></th>';
     });
     h += '</tr><tr><th class="rl evt"></th>';
-    days.forEach(d => {
-      if(HOLIDAYS[d.ds]) h += '<td class="hol de" colspan="2" rowspan="' + (rows.length + 1) + '">' + esc(HOLIDAYS[d.ds]) + '</td>';
-      else h += '<th class="bh q">原綺</th><th class="bh w de">原渥</th>';
+    days.forEach((d, di) => {
+      const lc = di === 4 ? ' lc' : ''; // 真正的最後一欄（週五）才不畫右框線
+      if(HOLIDAYS[d.ds]) h += '<td class="hol de' + lc + '" colspan="2" rowspan="' + (rows.length + 1) + '">' + esc(HOLIDAYS[d.ds]) + '</td>';
+      else h += '<th class="bh q">原綺</th><th class="bh w de' + lc + '">原渥</th>';
     });
     h += '</tr></thead><tbody>';
     rows.forEach(r => {
       const fixed = r.id === 'evt' || r.id === 'imp';
       h += '<tr class="' + (fixed ? r.id : 'p') + '"><th class="rl ' + (fixed ? r.id : '') + '"' + (fixed ? '' : ' style="background:' + PCOL[(r.color || 0) % PCOL.length] + '"') + '>' + esc(r.name) + '</th>';
-      days.forEach(d => { if(!HOLIDAYS[d.ds]) BRANDS.forEach((b, i) => { h += '<td class="sc' + (i ? ' de' : '') + '" data-key="' + esc(cellKey(d.ds, b.id, r.id)) + '"></td>'; }); });
+      days.forEach((d, di) => { if(!HOLIDAYS[d.ds]) BRANDS.forEach((b, i) => { h += '<td class="sc' + (i ? ' de' + (di === 4 ? ' lc' : '') : '') + '" data-key="' + esc(cellKey(d.ds, b.id, r.id)) + '"></td>'; }); });
       h += '</tr>';
     });
     // 假日格跨越表頭與內容列，因此整張表放在同一個列群組
@@ -2924,6 +2945,8 @@ function initSched(){
     const td = e.target.closest('.sc'); if(!td) return;
     const si = e.target.closest('.si'), key = td.dataset.key;
     if(act) closeEditor(true);
+    if(act === 'off'){ toggleOff(key); return; }
+    if(td.classList.contains('off')) return;
     if(act === 'copy'){ copyPerson(key); return; }
     if(!si){ openEditor(td, null); return; }
     const id = si.dataset.id;
@@ -2936,7 +2959,7 @@ function initSched(){
   const where = e => {
     const dh = e.target.closest('.dh[data-ds]');
     if(dh) return HOLIDAYS[dh.dataset.ds] ? null : {dh};
-    const td = e.target.closest('.sc'); if(!td) return null;
+    const td = e.target.closest('.sc'); if(!td || td.classList.contains('off')) return null;
     const si = e.target.closest('.si'); if(!si) return {td};
     const r = si.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
     return {td, si, after};
